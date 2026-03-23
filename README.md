@@ -1,16 +1,59 @@
-# React + Vite
+# Smart Attendance Predictor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A production-ready, local-first attendance assistant that helps students predict risk before skipping classes.
 
-Currently, two official plugins are available:
+## Highlights
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Real-time attendance percentage and risk status.
+- Safe bunk calculator based on a 75% threshold.
+- Recovery calculator: minimum classes needed to get back to 75%.
+- Interactive bunk simulator with instant projection updates.
+- Context-aware smart suggestion engine (AI-style guidance).
+- Fully local logic, no backend, no APIs.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React (Vite)
+- Tailwind CSS (via `@tailwindcss/vite`)
 
-## Expanding the ESLint configuration
+## Core Formulas
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Attendance %: `(attended / total) * 100`
+- Safe bunks: largest `X` where `(attended / (total + X)) * 100 >= 75`
+- Recovery classes: smallest `X` where `((attended + X) / (total + X)) * 100 >= 75`
+- Simulator projection:
+	`new_attendance = (attended + attend_sim) / (total + attend_sim + skip_sim)`
+
+## Run Locally
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Start dev server:
+
+```bash
+npm run dev
+```
+
+3. Build for production:
+
+```bash
+npm run build
+```
+
+4. Lint:
+
+```bash
+npm run lint
+```
+
+## Notes
+
+- Input safety is enforced:
+	- Negative values are clamped to zero.
+	- `attended` is capped to `total`.
+	- `total = 0` is handled gracefully.
+- App works offline after build because all logic is client-side.
